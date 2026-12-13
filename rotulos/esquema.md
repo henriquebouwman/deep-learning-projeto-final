@@ -39,12 +39,21 @@ Marque o defeito só se ele **atrapalha a leitura** do display ou da placa. Em `
 
 ## Procedimento
 
-1. Cada integrante roda `python lab-02/src/rotular.py <nome>` e rotula sua lista (175 fotos).
-2. Não conversem sobre a lista até os dois terminarem: 50 fotos são comuns (dupla às cegas).
-3. Rodem `src/kappa.py`. Classe com kappa < 0,6: reescrevam a definição acima, registrem no
-   histórico abaixo e rerrotulem as fotos comuns afetadas.
-4. Divergências ficam listadas em `rotulos/divergencias.csv`. Decidam em conjunto e registrem
-   a regra nova aqui, em vez de só corrigir a foto.
+Como os rótulos foram feitos. Os scripts de rotulagem (`rotular.py`, `kappa.py` e `aplicar_decisoes.py`) são do repositório do Lab 02 e não fazem parte desta entrega; o kappa é recalculado a partir dos CSVs na seção 1 do [`projeto_final.ipynb`](../projeto_final.ipynb).
+
+1. **Primeira rodada, 300 fotos (regras da v1).** Cada integrante rotulou uma lista de 175 fotos (`rotulos_joao.csv` e `rotulos_henrique.csv`), sem conversar sobre ela. 50 fotos são comuns às duas listas: é a dupla rotulagem às cegas.
+2. **Kappa da v1** nas 50 fotos comuns (`kappa.csv`). Classe com kappa < 0,6 teve a definição reescrita: é a v2, no histórico abaixo.
+3. **Adjudicação.** 29 das 50 fotos comuns divergiram (`divergencias.csv`). A dupla decidiu em conjunto (`decisoes.csv`); em `rotulos.csv` essas fotos aparecem com rotulador `dupla`. As outras 21 ficaram com o rótulo do João, igual ao do Henrique.
+4. **Kappa da v2.** 30 fotos novas, as mesmas para os dois, rotuladas às cegas com as regras da v2 (`rotulos_v2_joao.csv`, `rotulos_v2_henrique.csv`, `kappa_v2.csv`). Essas 30 servem só para medir o kappa e não entram em `rotulos.csv`.
+5. **Mais 200 fotos**, 100 de cada integrante, uma pessoa por foto. Entram direto em `rotulos.csv` e não têm arquivo individual neste repositório.
+
+`rotulos.csv` é o arquivo final, com 500 fotos (125 por lote): 300 da primeira rodada e 200 do passo 5.
+
+### Limites conhecidos dos rótulos
+
+- **As 250 fotos não comuns da primeira rodada continuam com os rótulos da v1.** Só as 50 comuns foram revistas depois da mudança de definição. Nessas 250, `reflexo` foi marcado em 32% das fotos do Henrique e em 16% das do João, a mesma diferença que derrubou o kappa da v1 (0,337). Nas 200 fotos do passo 5 as taxas ficam próximas (26% e 31%). Os rótulos de defeito do treino, portanto, misturam duas definições.
+- **Uma foto foge do esquema:** `PSP_EXTRATLEITIMPL_210526_0335_20000000000252987453_000.jpg` (treino, adjudicada pela dupla) está como `ciclometrico` com `display_apagado` = 1, e o esquema só permite esse defeito em `digital`. Ela foi mantida assim para os rótulos baterem com as saídas do notebook.
+- **As fotos não estão no repositório**, porque são dados do cliente. Cada linha dos CSVs traz o nome do arquivo na base da Neoenergia, que identifica a foto e o lote.
 
 ## Histórico de versões
 
@@ -60,18 +69,17 @@ Marque o defeito só se ele **atrapalha a leitura** do display ou da placa. Em `
   - `reflexo`: teste de tapar o brilho; reflexo que não esconde dígito não marca.
   - `enquadramento`: critério objetivo (~10 px de altura de dígito ou ~10% da largura).
   - `display_apagado`: sombra com dígitos visíveis não conta como apagado.
-  - Pendente: rerrotular as fotos comuns afetadas (ver `divergencias.csv`) e rodar `kappa.py`
-    de novo para medir a v2.
+  - Depois da mudança, as 50 fotos comuns foram adjudicadas e o kappa da v2 foi medido em 30
+    fotos novas (abaixo). As 250 fotos não comuns não foram rerrotuladas.
 
 ### Estado do kappa e da adjudicação (08/10/2026)
 
-- Kappa medido na v1 (rótulos às cegas, 50 fotos comuns) está em `kappa.csv`. É o único
-  kappa às cegas; a v2 ainda não tem kappa próprio.
+- Kappa medido na v1 (rótulos às cegas, 50 fotos comuns) está em `kappa.csv`.
 - 29 das 50 fotos comuns divergiram (`divergencias.csv`). A dupla decidiu em conjunto
-  (`decisoes.csv`, aplicado por `src/aplicar_decisoes.py`). Essa decisão **não é às cegas**
+  (`decisoes.csv`). Essa decisão **não é às cegas**
   e não serve para recalcular kappa.
 - Kappa da v2 (08/10/2026): 30 fotos novas, mesmas para os dois, rotuladas às cegas sob as
-  regras da v2 (`amostra_v2.csv`, `kappa_v2.csv`). Todas as classes ficaram acima de 0,6:
+  regras da v2 (`rotulos_v2_joao.csv`, `rotulos_v2_henrique.csv`, `kappa_v2.csv`). Todas as classes ficaram acima de 0,6:
 
   | Classe | v1 (50 fotos) | v2 (30 fotos) | Positivos na v2 (J / H) |
   |---|---|---|---|

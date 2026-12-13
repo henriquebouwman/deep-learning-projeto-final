@@ -29,7 +29,8 @@ A meta do grupo, cobertura de 70% com risco de 5%, **não foi atingida**. Ela é
 ## Como reproduzir
 
 1. Use Python 3.13 e rode `pip install -r requirements.txt`.
-2. Defina `DADOS_NEOENERGIA` (pasta com os quatro lotes) e `GRIDVISION_DADOS` (anotações e recortes). Os dois ficam fora do repositório, porque são dados do cliente.
+2. Defina `DADOS_NEOENERGIA` (pasta com os quatro lotes da base entregue à turma) e `GRIDVISION_DADOS`. Os dois ficam fora do repositório, porque são dados do cliente.
+   - `GRIDVISION_DADOS` é a pasta de trabalho do projeto GridVision: anotações de caixas (`detector_v0/labels`), `yolo11n.pt`, recortes do visor e pseudo-rótulos (`leitor_digitos`) e o resultado do app no lote de 03/07 (`teste_temporal/resultados_app.csv`). Ela não é distribuída; sem ela o notebook não roda, e o que vale são as saídas já gravadas nele.
 3. Rode *Reiniciar e executar tudo* no notebook. Leva 124 minutos em um Ryzen 5 5600X, sem GPU. Com `RAPIDO=1`, leva cerca de 8 minutos e serve só para testar o código.
 
 ## 1. Rótulos e partição
@@ -117,4 +118,7 @@ Não há transcrição manual deste lote. A referência é a leitura informada p
 - A validação ajusta limiares e mede ao mesmo tempo, então os números dela são otimistas.
 - O detector foi treinado com uma semente só.
 - O detector acha o visor em 100% dos recortes legíveis da validação porque esses recortes já vieram de um detector.
+- **Os rótulos de defeito misturam duas versões do esquema.** As 250 fotos não comuns da primeira rodada ficaram com as regras da v1; nelas, `reflexo` aparece em 32% das fotos de um rotulador e em 16% das do outro. Isso limita o AP dos defeitos. Detalhes em [`rotulos/esquema.md`](rotulos/esquema.md).
+- Uma foto do treino está como `ciclometrico` com `display_apagado`, fora do esquema. Foi mantida para os rótulos baterem com as saídas do notebook.
+- As fotos não estão em `rotulos/`, só os rótulos: são dados do cliente. O nome do arquivo em cada CSV identifica a foto na base.
 - O enunciado do Lab 02 não tem bloco específico para o GridVision. Respondemos a parte comum.

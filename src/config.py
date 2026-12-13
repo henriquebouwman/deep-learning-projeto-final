@@ -2,10 +2,7 @@
 import os
 from pathlib import Path
 
-DADOS = Path(os.environ.get(
-    "DADOS_NEOENERGIA",
-    r"C:\Users\joaop\Downloads\Base de Dados Neoenergia PE\Base de Dados Neoenergia PE",
-))
+DADOS = Path(os.environ.get("DADOS_NEOENERGIA", Path.home() / "Base de Dados Neoenergia PE"))
 # Anotações do Label Studio, recortes do visor e yolo11n.pt; os pesos treinados também saem aqui.
 DADOS_GV = Path(os.environ.get("GRIDVISION_DADOS", Path.home() / "gridvision_dados"))
 SAIDA = DADOS_GV / "projeto_final_dl"
