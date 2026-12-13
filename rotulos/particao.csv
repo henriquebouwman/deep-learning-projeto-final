@@ -1,0 +1,9 @@
+universo,fotos,fotos_no_csv,chave,valores_distintos,em_2_ou_mais_conjuntos
+triagem,500,460,id_leitura,460,0
+triagem,500,460,medidor,510,0
+detector,500,447,id_leitura,447,0
+detector,500,447,medidor,488,0
+leitor (transcritos + pseudo),1670,1670,id_leitura,1670,0
+leitor (transcritos + pseudo),1670,1670,medidor,1856,0
+base inteira,11474,11474,id_leitura,11474,0
+base inteira,11474,11474,medidor,12609,0
